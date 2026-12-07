@@ -6,7 +6,8 @@ A simple, bilingual (English / العربية) page that shows how long each pri
 - `fonts/baskervville.ttf` is the PANIER serif (SIL Open Font License).
 - `logo.png` is the PANIER primary logo.
 
-The live list and the delivery dates are saved through Claude, so the live version is the Claude link:
-https://claude.ai/artifact/L46S7F54i24FbVdRPsRR8D
+## How it works
 
-Opened straight from this repository, the page shows its layout but can't load or save the list.
+- The items come from `data.json`. Claude updates it when the priorities change.
+- Anyone with the link can open the page on a phone, no account needed. The only thing they can change is the delivery date on each box.
+- Delivery dates are saved in a Google Sheet through `apps-script.gs`. Its web app address goes in `SAVE_URL` near the top of the script in `index.html`.
