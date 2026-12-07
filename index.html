@@ -222,7 +222,7 @@ const ql=q=>AR()?q[2]:q[1];
 
 let lastX="",expanded=null,items=[],db=null,ro=false,asking=null,editing=null,pick=null,delArm=false,view="dates",loaded=false,liveKey="",owner=false,dv={},dvMsg=null;
 // Public page: paste the Google Apps Script web app address between the quotes to save delivery dates.
-const SAVE_URL="";
+const SAVE_URL="https://script.google.com/macros/s/AKfycbxNHYOud6AZ0e9llh-BmuzaOJ2EmTRtUecP8bPGSJ1D7U0b3Q0SZMy4Uak0iF7zDen4/exec";
 const canDv=()=>!!db||!!SAVE_URL;
 const me=()=>owner&&!ro;
 const dvD=i=>P(dv[i.id]&&dv[i.id].date);
