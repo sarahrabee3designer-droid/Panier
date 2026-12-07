@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier Priorities Follow-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:wght@700&family=Libre+Franklin:wght@300;400;600;700;800&family=Tajawal:wght@300;500;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE Panier base layer: calm shopfront, deadpan and short, made easy to scan
+   IDEA the shop sign and the till receipt: green band, logo on its cream panel, cream page with ruled cards
+   PICTURE on the dates page, each item's step-by-step path with the days between steps and a big day count
+   COLOUR brand palette only: cream ground, Panier green for headers and lines, mustard accents, black text; no tomato (loud layer only)
+   TYPE Acumin role (Libre Franklin on screen) for headings and text, Baskervville for item names and spaced labels; Tajawal for Arabic, set larger
+   LAYOUT one column, max 760px; Arabic mirrors right to left; details folded until asked */
+@font-face{font-family:"Panier Serif";src:url(fonts/baskervville.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:light;--green:#12562B;--cream:#FFFDE9;--mustard:#E0B43C;--black:#000;--line:#12562B;--soft:rgba(18,86,43,.18);--serif:"Panier Serif",Baskervville,Georgia,serif;--sans:"Acumin Pro","Libre Franklin","Helvetica Neue",Arial,sans-serif;--lh:1.65;--fs:18px}
+html[lang=ar]{--sans:Tajawal,"Libre Franklin",Tahoma,sans-serif;--serif:Tajawal,"Panier Serif",serif;--lh:1.9;--fs:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cream);color:var(--black);font:400 var(--fs)/var(--lh) var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--sans);font-weight:700;letter-spacing:-.01em;margin:0}
+html[lang=ar] h1,html[lang=ar] h2{font-weight:800;letter-spacing:0}
+header{background:var(--green);color:var(--cream);padding:28px max(5vw,16px) 0}
+.col{max-width:760px;margin:0 auto}
+.bar1{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.panel{background:var(--cream);border-radius:12px;padding:16px 22px;line-height:0}
+.panel img{width:132px;height:auto;display:block}
+.lang{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--cream);background:transparent;color:var(--cream);font-weight:600;font-size:17px;cursor:pointer;font-family:Tajawal,"Libre Franklin",sans-serif}
+.lang:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.label{font-family:"Panier Serif",Baskervville,Georgia,serif;text-transform:uppercase;letter-spacing:.24em;font-size:13px;color:var(--mustard);margin:28px 0 0}
+html[lang=ar] .label{font-family:Tajawal,sans-serif;text-transform:none;letter-spacing:0;font-size:16px;font-weight:500}
+h1{font-size:clamp(32px,5.6vw,46px);line-height:1.15;margin-top:10px;text-wrap:balance}
+html[lang=ar] h1{font-size:clamp(34px,6.2vw,52px);line-height:1.45}
+.today{margin:12px 0 0;font-size:18px}
+.tabs{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:12px 12px 0 0;color:var(--cream);text-decoration:none;font-weight:600;font-size:17px;border:2px solid rgba(255,253,233,.45);border-bottom:0}
+.tabs a[aria-current=page]{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.tabs a:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+main{padding:8px max(5vw,16px) 40px}
+section{margin-top:52px}
+h2{font-size:32px;line-height:1.25;color:var(--green);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+html[lang=ar] h2{font-size:34px;line-height:1.5}
+h2 .n{font-size:16px;font-weight:600;background:var(--mustard);color:var(--black);border-radius:14px;padding:2px 11px;line-height:1.6}
+.hint{margin:10px 0 0;font-size:17px;line-height:var(--lh)}
+html[lang=ar] .hint{font-size:19px}
+.card{background:var(--cream);border:2px solid var(--green);border-radius:14px;padding:24px 26px;margin-top:20px}
+.card.hot{border-width:4px;padding:22px 24px}
+.when{display:inline-block;font-family:"Panier Serif",Baskervville,Georgia,serif;text-transform:uppercase;letter-spacing:.16em;font-size:13px;padding:5px 12px 4px;border-radius:14px;background:var(--green);color:var(--cream)}
+.hot .when{background:var(--mustard);color:var(--black)}
+html[lang=ar] .when{font-family:Tajawal,sans-serif;text-transform:none;letter-spacing:0;font-size:16px;font-weight:700}
+.card h3{margin:16px 0 10px;font-family:Baskervville,var(--serif);font-size:28px;line-height:1.3;font-weight:700;color:var(--green)}
+html[lang=ar] .card h3{font-size:28px;line-height:1.55;font-weight:800}
+.why{margin:0;line-height:var(--lh)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.top h3{margin-top:0}
+.big{text-align:end;flex:none;color:var(--green)}
+.big b{display:block;font-family:var(--sans);font-weight:800;font-size:50px;line-height:1}
+.big span{display:block;margin-top:6px;font-size:16px;font-weight:600;white-space:nowrap;color:var(--black)}
+.big.days{color:#E5482A;transform:rotate(-3deg);transform-origin:center}
+.big.days b{font-family:"Permanent Marker",var(--sans);font-weight:400;font-size:54px;line-height:1.05}
+.big.days span{font-family:"Permanent Marker",var(--sans);font-weight:400;font-size:18px;color:#E5482A;margin-top:4px}
+html[lang=ar] .big.days span{font-family:Tajawal,sans-serif;font-weight:800;font-size:19px}
+.meter{height:12px;border-radius:6px;background:var(--soft);margin:18px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);border-radius:6px}
+.path{list-style:none;margin:24px 0 0;padding:0}
+.path li{position:relative;padding-inline-start:52px}
+.path li::before{content:"";position:absolute;inset-inline-start:8px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--green)}
+html[lang=ar] .path li::before{top:9px}
+.path li.now::before{background:var(--mustard);border:3px solid var(--black);width:11px;height:11px}
+.path li.next::before{background:var(--cream);border:3px dashed var(--green);width:11px;height:11px}
+.path .d{display:block;font-weight:600}
+.path .gap{padding-block:14px 16px;padding-inline-start:34px;font-size:16px;font-weight:600;color:var(--green);border-inline-start:3px solid var(--soft);margin-inline-start:15px}
+html[lang=ar] .path .gap{font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:50px;padding:0 22px;border-radius:25px;border:2px solid var(--green);background:transparent;color:var(--green);font-weight:600;font-size:17px;cursor:pointer}
+.btn.pri{background:var(--green);color:var(--cream)}
+.btn.link{border-color:transparent;text-decoration:underline;padding:0 8px;color:var(--black)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.ask{margin-top:18px;padding-top:18px;border-top:2px dashed var(--green)}
+.ask p{margin:0 0 12px;font-weight:600}
+.ask input{width:100%;min-height:50px;border:2px solid var(--green);border-radius:10px;padding:0 14px;background:#fff;font-size:17px;margin-bottom:12px}
+.more{margin-top:18px;font-size:17px}
+.empty{margin-top:20px;padding:18px 20px;border:2px dashed var(--green);border-radius:14px}
+details.pile{margin-top:40px;border-top:2px solid var(--green);padding-top:18px}
+details.pile summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--green);font-size:26px;min-height:44px}
+.add{margin-top:44px}
+.status{margin-top:28px;font-size:16px}
+.strip{height:14px;background:repeating-linear-gradient(90deg,var(--green) 0 34px,var(--cream) 34px 68px)}
+footer{background:var(--green);color:var(--cream);padding:22px max(5vw,16px);font-size:16px}
+footer .sig{font-family:"Panier Serif",Baskervville,Georgia,serif;font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto;z-index:9}
+.sheet{background:var(--cream);border-radius:16px;max-width:560px;width:100%;padding:24px;border:2px solid var(--green)}
+.sheet h2{font-size:28px}
+.sheet label{display:block;font-weight:600;margin-top:20px}
+.sheet input,.sheet textarea{display:block;width:100%;margin-top:6px;min-height:50px;border:2px solid var(--green);border-radius:10px;padding:10px 14px;background:#fff;font-weight:400;font-size:17px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quick .btn{min-height:44px;font-size:16px}
+.quick .btn[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:24px}
+bdi{unicode-bidi:isolate}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:22px;align-items:stretch}
+.tiles .card{margin-top:0}
+.tiles>.empty{grid-column:1/-1;margin-top:0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:start;background:var(--cream);border:2px solid var(--green);border-radius:14px;padding:18px 18px 16px;min-height:190px;cursor:pointer;color:var(--black);font:inherit}
+.tile:hover{border-width:3px;padding:17px 17px 15px}
+.tile:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.tchip{font-family:"Panier Serif",Baskervville,Georgia,serif;text-transform:uppercase;letter-spacing:.14em;font-size:12px;line-height:1.4;color:var(--green)}
+html[lang=ar] .tchip{font-family:Tajawal,sans-serif;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700}
+.tt{font-family:Baskervville,var(--serif);font-weight:700;font-size:21px;line-height:1.3;color:var(--green)}
+html[lang=ar] .tt{font-weight:800;font-size:21px;line-height:1.5}
+.tn{margin-top:auto;display:block}
+.tn b{display:block;font-family:var(--sans);font-weight:800;font-size:34px;line-height:1.1;color:var(--green)}
+.tn span{display:block;font-size:15px;font-weight:600}
+.tdv{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--green)}
+.tdv.none{font-weight:400;opacity:.8}
+.dv{margin-top:22px;padding:18px;border:2px solid var(--green);border-radius:14px;background:var(--cream)}
+.dv h4{margin:0 0 6px;font-family:var(--serif);font-size:20px}
+.dv .cur{margin:0 0 12px;font-size:18px;font-weight:700}
+.dv .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dv input[type=date]{font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--green);border-radius:10px;background:var(--cream);color:var(--black);min-height:48px}
+.dv .msg{margin:10px 0 0;font-size:16px}
+.tile.hand .tn{color:#E5482A;transform:rotate(-3deg);transform-origin:left bottom}
+html[dir=rtl] .tile.hand .tn{transform-origin:right bottom}
+.tile.hand .tn b{font-family:"Permanent Marker",var(--sans);font-weight:400;font-size:44px;color:#E5482A}
+.tile.hand .tn span{font-family:"Permanent Marker",var(--sans);font-weight:400;font-size:16px;color:#E5482A}
+html[lang=ar] .tile.hand .tn span{font-family:Tajawal,sans-serif;font-weight:800}
+.card.wide{grid-column:1/-1;border-width:3px}
+.xbar{display:flex;justify-content:flex-end;margin:-8px 0 8px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:170px;padding:14px}.tile:hover{padding:13px}.tt{font-size:18px}.tile.hand .tn b{font-size:36px}}
+.xd{margin-top:26px;border-top:2px solid var(--green);padding-top:14px}
+.xd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--green);font-size:19px}
+.xsec{margin-top:18px}
+.xsec h4{margin:0 0 6px;font-size:21px;line-height:1.35;color:var(--green);font-weight:700}
+.xsec p{margin:8px 0}
+.rep{list-style:none;margin:14px 0 0;padding:0}
+.rep li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--soft)}
+.rep .no{width:32px;height:32px;border-radius:50%;background:var(--mustard);color:var(--black);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.rep .nm{display:block;font-weight:700}
+.rep .alt{display:block;font-size:16px;color:var(--green)}
+.rep .pu{display:block;margin-top:2px}
+.chk{margin:10px 0;padding-inline-start:24px}
+.chk li{margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:480px){.big b{font-size:38px}.tabs a{padding:0 14px;font-size:16px}.panel img{width:108px}}
+</style>
+</head>
+<body>
+<header><div class="col">
+  <div class="bar1"><div class="panel"><img src="logo.png" alt="Panier Mini Market" width="132" height="100"></div><button class="lang" type="button" id="langBtn" lang="ar">العربية</button></div>
+  <p class="label" data-t="label"></p>
+  <h1 id="head">Loading…</h1>
+  <p class="today" id="todayLine"></p>
+  <nav class="tabs" aria-label="Pages"><a href="#dates" id="tDates" data-t="tabDates"></a><a href="#todo" id="tTodo" data-t="tabTodo"></a></nav>
+</div></header>
+
+<main><div class="col">
+  <div id="vDates">
+    <section><h2><span data-t="openH"></span> <span class="n" id="d1n">0</span></h2><p class="hint" data-t="openHint"></p><div id="d1" class="tiles"></div></section>
+    <section><h2><span data-t="linedH"></span> <span class="n" id="d4n">0</span></h2><p class="hint" data-t="linedHint"></p><div id="d4" class="tiles"></div></section>
+    <details class="pile"><summary id="d2s"></summary><div id="d2" class="tiles"></div></details>
+  </div>
+  <div id="vTodo" hidden>
+    <section><h2><span data-t="chaseH"></span> <span class="n" id="n1">0</span></h2><p class="hint" data-t="chaseHint"></p><div id="p1"></div></section>
+    <section><h2><span data-t="weekH"></span> <span class="n" id="n2">0</span></h2><p class="hint" data-t="weekHint"></p><div id="p2"></div></section>
+    <section><h2><span data-t="laterH"></span> <span class="n" id="n3">0</span></h2><p class="hint" data-t="laterHint"></p><div id="p3"></div></section>
+    <section><h2><span data-t="notyetH"></span> <span class="n" id="n4">0</span></h2><p class="hint" data-t="notyetHint"></p><div id="p4"></div></section>
+  </div>
+  <div class="add"><button class="btn pri" type="button" id="addBtn" data-t="addBtn"></button></div>
+  <p class="hint" id="guest" hidden data-t="guestNote"></p>
+  <p class="status" id="live"></p>
+</div></main>
+<div class="strip" aria-hidden="true"></div>
+<footer><div class="col"><span class="sig">Merci. Shukran.</span> <span data-t="foot"></span></div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet">
+  <h2 id="mTitle"></h2>
+  <form id="form">
+    <label for="f-title" data-t="fTitle"></label><input id="f-title" required>
+    <label for="f-waiting" data-t="fWait"></label><input id="f-waiting">
+    <label for="f-owner" data-t="fOwner"></label><input id="f-owner">
+    <label for="f-req" data-t="fReq"></label><input type="date" id="f-req">
+    <label data-t="fWhen"></label>
+    <div class="quick" id="mQuick"></div>
+    <label for="f-notes" data-t="fNotes"></label><textarea id="f-notes" rows="2"></textarea>
+    <div class="row"><button class="btn link" type="button" id="mDel"></button><span><button class="btn" type="button" id="mClose" data-t="cancel"></button> <button class="btn pri" type="submit" id="mSave"></button></span></div>
+  </form>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const P=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const T=new Date();T.setHours(0,0,0,0);
+const days=(a,b)=>Math.round((b-a)/864e5);
+const add=n=>new Date(T.getFullYear(),T.getMonth(),T.getDate()+n);
+const addTo=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+
+const S={en:{label:"Priorities follow-up",foot:"See you tomorrow.",tabDates:"Dates and how long",tabTodo:"What to do",openH:"Still open",openHint:"Longest wait first. Tap a box to see its steps and dates.",linedH:"Lined up next",linedHint:"In order. Each one starts when the items above it are done.",doneH:"Finished",chaseH:"Chase today",chaseHint:"Contact these people today.",weekH:"Coming up this week",weekHint:"Nothing to do yet. Just know they're coming.",laterH:"Later",laterHint:"Not this week.",notyetH:"Not yet",notyetHint:"Nothing to do until the item it waits for is done.",addBtn:"+ Add something to follow up",mAdd:"Add something",mEdit:"Edit",fTitle:"What is it?",fTitlePh:"e.g. Product list with prices",fWait:"Who are we waiting for? (optional)",fWaitPh:"e.g. The supplier",fOwner:"Who is following up? (optional)",fOwnerPh:"e.g. Sarah",fReq:"When did it start? (optional)",fWhen:"When should we check on it?",fNotes:"Notes (optional)",del:"Delete",delAgain:"Tap again to delete",cancel:"Cancel",save:"Save",saveReopen:"Save and reopen",followed:"I followed up",isDone:"It's done",edit:"Edit",askQ:"Good. When should we check again?",askPh:"What happened? (optional)",notes:"Notes",todayIs:"Today is ",loading:"Loading…",nothingOpen:"Nothing open",stillOpen:"Still open.",finished:"Finished.",noStart:"no start date",started:"Started",sameDay:"Same day",todayW:"Today",stillOpenL:"still open",lowest:"Lowest priority",unknownDate:"date not known yet",waitingFor:"Waiting for: ",doneC:"Done: ",dateAppears:"The date appears here as soon as the items it waits for are done.",nothingLined:"Nothing lined up.",emptyOpen:"Nothing open right now.",e1:"Nothing to chase today.",e2:"Nothing coming up this week.",e3:"Nothing here.",e4:"Nothing waiting.",chaseToday:"Chase today",noCheck:"No check date",followedLog:"Followed up",doneLog:"Done",reopenLog:"Reopened",live:"Saved changes show up for everyone with this page.",ro:"You can read this page but not change it. Ask Sarah for edit access.",noSave:"Can't save right now: the live page isn't connected.",saveErr:"Couldn't save. Please try again.",delErr:"Couldn't delete. Please try again.",signIn:"Sign in to Claude to see the list",noReach:"Can't reach the live list yet",noReachL:"The live list can't be reached right now. Try again in a moment.",stopped:"The live connection stopped. Reopen the page to reconnect.",lang:"العربية",close:"Close",moreDetails:"More details",tapHint:"Tap a box to see its steps and dates.",delivery:"Delivery date",noDelivery:"No delivery date yet",setDelivery:"Save date",clearDelivery:"Clear",deliveryOn:"Delivery: ",deliveryHint:"Choose when this will be delivered.",deliveryRo:"Only people with edit access can set the delivery date. Ask Sarah.",deliverySaved:"Delivery date saved.",guestNote:"You can choose a delivery date on each box. Everything else is kept up to date by Panier."},
+ar:{label:"متابعة الأولويات",foot:"نراكم غدًا.",tabDates:"التواريخ والمدة",tabTodo:"ما المطلوب",openH:"ما زال مفتوحًا",openHint:"الأطول انتظارًا أولًا. اضغط على أي مربع لرؤية الخطوات والتواريخ.",linedH:"التالي بالترتيب",linedHint:"بالترتيب. كل بند يبدأ عندما تنتهي البنود التي قبله.",doneH:"تم الانتهاء",chaseH:"تابِع اليوم",chaseHint:"تواصل مع هذه الجهات اليوم.",weekH:"خلال هذا الأسبوع",weekHint:"لا شيء مطلوب الآن. فقط للعلم أنها قادمة.",laterH:"لاحقًا",laterHint:"ليس هذا الأسبوع.",notyetH:"ليس بعد",notyetHint:"لا شيء مطلوب حتى ينتهي البند الذي ينتظره.",addBtn:"+ إضافة بند للمتابعة",mAdd:"إضافة بند",mEdit:"تعديل",fTitle:"ما هو البند؟",fTitlePh:"مثال: قائمة المنتجات مع الأسعار",fWait:"من ننتظر؟ (اختياري)",fWaitPh:"مثال: المورّد",fOwner:"من يتابع؟ (اختياري)",fOwnerPh:"مثال: سارة",fReq:"متى بدأ؟ (اختياري)",fWhen:"متى نتابعه؟",fNotes:"ملاحظات (اختياري)",del:"حذف",delAgain:"اضغط مرة أخرى للحذف",cancel:"إلغاء",save:"حفظ",saveReopen:"حفظ وإعادة الفتح",followed:"تمت المتابعة",isDone:"تم الإنجاز",edit:"تعديل",askQ:"ممتاز. متى نتابع مرة أخرى؟",askPh:"ماذا حدث؟ (اختياري)",notes:"ملاحظات",todayIs:"اليوم ",loading:"جارٍ التحميل…",nothingOpen:"لا يوجد شيء مفتوح",stillOpen:"ما زال مفتوحًا.",finished:"انتهى.",noStart:"لا يوجد تاريخ بدء",started:"البداية",sameDay:"في اليوم نفسه",todayW:"اليوم",stillOpenL:"ما زال مفتوحًا",lowest:"الأولوية الأدنى",unknownDate:"التاريخ غير معروف بعد",waitingFor:"بانتظار: ",doneC:"تم: ",dateAppears:"سيظهر التاريخ هنا بمجرد انتهاء البنود التي ينتظرها.",nothingLined:"لا يوجد شيء بالترتيب.",emptyOpen:"لا يوجد شيء مفتوح الآن.",e1:"لا شيء للمتابعة اليوم.",e2:"لا شيء خلال هذا الأسبوع.",e3:"لا شيء هنا.",e4:"لا شيء بالانتظار.",chaseToday:"تابِع اليوم",noCheck:"لا يوجد موعد متابعة",followedLog:"تمت المتابعة",doneLog:"تم الإنجاز",reopenLog:"أُعيد فتحه",live:"التغييرات المحفوظة تظهر لكل من لديه هذه الصفحة.",ro:"يمكنك قراءة هذه الصفحة فقط. اطلب من سارة صلاحية التعديل.",noSave:"لا يمكن الحفظ الآن: الصفحة غير متصلة.",saveErr:"تعذّر الحفظ. حاول مرة أخرى.",delErr:"تعذّر الحذف. حاول مرة أخرى.",signIn:"سجّل الدخول إلى Claude لرؤية القائمة",noReach:"تعذّر الوصول إلى القائمة الآن",noReachL:"تعذّر الوصول إلى القائمة الآن. حاول بعد قليل.",stopped:"انقطع الاتصال. أعد فتح الصفحة.",lang:"English",close:"إغلاق",moreDetails:"تفاصيل أكثر",tapHint:"اضغط على أي مربع لرؤية الخطوات والتواريخ.",delivery:"تاريخ التسليم",noDelivery:"لا يوجد تاريخ تسليم بعد",setDelivery:"حفظ التاريخ",clearDelivery:"مسح",deliveryOn:"التسليم: ",deliveryHint:"اختر متى سيتم التسليم.",deliveryRo:"فقط من لديه صلاحية التعديل يمكنه تحديد تاريخ التسليم. اطلب ذلك من سارة.",deliverySaved:"تم حفظ تاريخ التسليم.",guestNote:"يمكنك اختيار تاريخ التسليم لكل بند. أما باقي المعلومات فتحدّثها Panier."}};
+let lang="en";try{const s=localStorage.getItem("panier-lang");if(s==="ar"||s==="en")lang=s}catch(_){}
+const t=k=>S[lang][k]||S.en[k]||k;
+const AR=()=>lang==="ar";
+const WD={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ar:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]};
+const LOC=()=>AR()?"ar-u-ca-gregory-nu-latn":"en-GB";
+const dd=d=>d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"});
+const dshort=d=>d.toLocaleDateString(LOC(),{day:"numeric",month:"short"});
+function dn(n){if(!AR())return n===1?"1 day":n+" days";if(n===1)return "يوم واحد";if(n===2)return "يومان";if(n>=3&&n<=10)return n+" أيام";return n+" يومًا"}
+function wk(n){if(!AR())return n+" weeks";if(n===2)return "أسبوعين";if(n>=3&&n<=10)return n+" أسابيع";return n+" أسبوعًا"}
+const unit=n=>AR()?(n>=3&&n<=10?"أيام":(n>10?"يومًا":"يوم")):(n===1?"day":"days");
+function rel(d){const n=days(T,d),w=WD[lang][d.getDay()];
+  if(AR()){if(n<-1)return "متأخر "+dn(-n);if(n===-1)return "أمس";if(n===0)return "اليوم";if(n===1)return "غدًا";if(n<7)return "يوم "+w;if(n<14)return w+" القادم";return "بعد "+wk(Math.round(n/7))}
+  if(n<-1)return dn(-n)+" late";if(n===-1)return "yesterday";if(n===0)return "today";if(n===1)return "tomorrow";if(n<7)return w;if(n<14)return "next "+w;return "in "+wk(Math.round(n/7))}
+const QUICK=[[1,"Tomorrow","غدًا"],[3,"In 3 days","بعد 3 أيام"],[7,"Next week","الأسبوع القادم"],[14,"In 2 weeks","بعد أسبوعين"]];
+const ql=q=>AR()?q[2]:q[1];
+
+let lastX="",expanded=null,items=[],db=null,ro=false,asking=null,editing=null,pick=null,delArm=false,view="dates",loaded=false,liveKey="",owner=false,dv={},dvMsg=null;
+const me=()=>owner&&!ro;
+const dvD=i=>P(dv[i.id]&&dv[i.id].date);
+function dvBox(i){const d=dvD(i),m=dvMsg&&dvMsg.id===i.id?dvMsg.k:"";
+  let h='<div class="dv"><h4>'+esc(t("delivery"))+'</h4><p class="cur">'+esc(d?dd(d)+" ("+rel(d)+")":t("noDelivery"))+'</p>';
+  h+='<label class="hint" for="dv-'+esc(i.id)+'" style="display:block;margin:0 0 8px">'+esc(t("deliveryHint"))+'</label><div class="row"><input type="date" id="dv-'+esc(i.id)+'" value="'+esc(d?iso(d):"")+'"><button class="btn pri" type="button" data-dv="'+esc(i.id)+'">'+esc(t("setDelivery"))+'</button>'+(d?'<button class="btn link" type="button" data-dvc="'+esc(i.id)+'">'+esc(t("clearDelivery"))+'</button>':'')+'</div>';
+  if(m)h+='<p class="msg" role="status">'+esc(t(m))+'</p>';
+  return h+'</div>'}
+const dvLine=i=>{const d=dvD(i);return '<span class="tdv'+(d?"":" none")+'">'+esc(d?t("deliveryOn")+dshort(d):t("noDelivery"))+'</span>'};
+const F=(i,k)=>{const a=i[k+"_ar"];return AR()&&a?String(a):String(i[k]||"")};
+const LT=l=>AR()&&l.t_ar?l.t_ar:l.t;
+const open=i=>i.status!=="Done";
+const log=i=>Array.isArray(i.log)?i.log.filter(l=>l&&P(l.d)):[];
+const steps=i=>log(i).slice().sort((a,b)=>P(a.d)-P(b.d));
+const byId=id=>items.find(x=>x.id===id);
+const deps=i=>Array.isArray(i.after)?i.after.filter(a=>a&&byId(a.id)):[];
+const doneOn=i=>{const s=steps(i);return s.length?P(s[s.length-1].d):T};
+const blocked=i=>deps(i).some(a=>open(byId(a.id)));
+function target(i,seen){seen=seen||new Set();const ds=deps(i);if(!ds.length)return P(i.due);if(seen.has(i.id))return null;seen.add(i.id);let m=null;
+  for(const a of ds){const d=byId(a.id);let x=open(d)?target(d,new Set(seen)):doneOn(d);if(!x)return null;x=addTo(x,+a.days||0);if(!m||x>m)m=x}return m}
+const freed=i=>{const ds=deps(i);if(!ds.length||blocked(i))return null;return ds.map(a=>doneOn(byId(a.id))).reduce((a,b)=>a>b?a:b)};
+const nx=i=>P(i.next)||target(i);
+const start=i=>P(i.requested)||freed(i)||(steps(i)[0]?P(steps(i)[0].d):null);
+const endD=i=>open(i)?T:doneOn(i);
+const taken=i=>{const s=start(i);return s?Math.max(0,days(s,endD(i))):null};
+const pile=i=>{if(!open(i))return 5;if(blocked(i))return 4;const n=nx(i);if(!n)return 3;const k=days(T,n);if(k<=0)return 1;if(k<7)return 2;return 3};
+const B=s=>'<bdi>'+esc(s)+'</bdi>';
+
+function tcard(i,max){
+  const tk=taken(i),s=steps(i),st=start(i),o=open(i),wo=F(i,"waitingOn");
+  let h='<article class="card"><div class="top"><div><h3>'+B(F(i,"title"))+'</h3><p class="why">'+(wo?esc(AR()?"بانتظار ":"Waiting on ")+B(wo)+".":esc(o?t("stillOpen"):t("finished")))+'</p></div>';
+  h+='<div class="big days"><b>'+(tk==null?"–":tk)+'</b><span>'+esc(tk==null?t("noStart"):(AR()?unit(tk)+(o?" حتى الآن":" بالمجموع"):unit(tk)+(o?" so far":" in total")))+'</span></div></div>';
+  if(tk!=null&&max)h+='<div class="meter" aria-hidden="true"><i style="width:'+Math.max(3,Math.round(tk/max*100))+'%"></i></div>';
+  if(F(i,"rule"))h+='<p class="why" style="margin-top:10px">'+B(F(i,"rule"))+'</p>';
+  const pts=s.map(x=>({d:P(x.d),t:LT(x)}));
+  if(st&&(!pts.length||days(st,pts[0].d)>0))pts.unshift({d:st,t:t("started")});
+  h+='<ul class="path">';
+  pts.forEach((p,k)=>{
+    if(k>0){const g=days(pts[k-1].d,p.d);h+='<li class="gap">'+esc(g<=0?t("sameDay"):(AR()?"بعد "+dn(g):dn(g)+" later"))+'</li>'}
+    h+='<li class="step"><span class="d">'+esc(dd(p.d))+'</span>'+B(p.t)+'</li>';
+  });
+  if(o){
+    if(pts.length){const g=days(pts[pts.length-1].d,T);h+='<li class="gap">'+esc(g<=0?t("todayW"):(AR()?dn(g)+" بلا أخبار":dn(g)+" with no news"))+'</li>'}
+    h+='<li class="step now"><span class="d">'+esc(t("todayW")+(AR()?"، ":", ")+dd(T))+'</span>'+esc(t("stillOpenL"))+'</li>';
+    const n=nx(i);
+    if(n&&n>=T)h+='<li class="gap">'+esc(AR()?"باقي "+dn(days(T,n)):dn(days(T,n))+" to wait")+'</li><li class="step next"><span class="d">'+esc(dd(n))+'</span>'+esc(AR()?"المتابعة القادمة ("+rel(n)+")":"Next check ("+rel(n)+")")+'</li>';
+    else if(n)h+='<li class="gap">'+esc(AR()?"كان موعد المتابعة "+rel(n):"Check was due "+rel(n))+'</li>';
+    const tg=target(i);if(tg)h+='<li class="gap" style="border:0">'+esc((AR()?"الموعد النهائي: ":"Deadline: ")+dd(tg)+" ("+rel(tg)+")")+'</li>';
+  }
+  h+='</ul>'+dvBox(i)+details(i);
+  if(me())h+='<div class="acts"><button class="btn link" type="button" data-e="'+esc(i.id)+'">'+esc(t("edit"))+'</button></div>';
+  return h+'</article>';
+}
+function tile(i,kind,k){
+  let chip,num,unitL,cls="";
+  if(kind==="l"){const tg=target(i);chip=i.low?t("lowest"):(AR()?"الخطوة "+k:"Step "+k);num=tg?dshort(tg):"?";unitL=tg?(AR()?"متوقع":"expected"):t("unknownDate");cls=" lined"}
+  else{const tk=taken(i),o=kind==="o";chip=o?(F(i,"waitingOn")?(AR()?"بانتظار ":"Waiting on ")+F(i,"waitingOn"):t("stillOpenL")):t("doneH");num=tk==null?"–":String(tk);unitL=tk==null?t("noStart"):(AR()?unit(tk)+(o?" حتى الآن":" بالمجموع"):unit(tk)+(o?" so far":" in total"));if(o)cls=" hand"}
+  return '<button type="button" class="tile'+cls+'" data-x="'+esc(i.id)+'" aria-expanded="false"><span class="tchip">'+esc(chip)+'</span><span class="tt">'+B(F(i,"title"))+'</span><span class="tn"><b>'+esc(num)+'</b><span>'+esc(unitL)+'</span></span>'+dvLine(i)+'</button>';
+}
+const wide=h=>h.replace('<article class="card">','<article class="card wide" id="xp"><div class="xbar"><button class="btn sm" type="button" data-x="">'+esc(t("close"))+'</button></div>');
+function details(i){
+  if(!Array.isArray(i.details)||!i.details.length)return "";
+  const X=(o,k)=>AR()&&o[k+"_ar"]?o[k+"_ar"]:(o[k]||"");
+  let h='<details class="more xd"><summary>'+esc(t("moreDetails"))+'</summary>';
+  for(const sec of i.details){if(!sec)continue;
+    h+='<div class="xsec">'+(X(sec,"h")?'<h4>'+B(X(sec,"h"))+'</h4>':'')+(X(sec,"intro")?'<p>'+B(X(sec,"intro"))+'</p>':'');
+    if(Array.isArray(sec.rows))h+='<ol class="rep">'+sec.rows.map((r,n)=>'<li><span class="no">'+(n+1)+'</span><div><span class="nm">'+B(AR()?r.ar:r.en)+'</span><span class="alt">'+B(AR()?r.en:r.ar)+'</span><span class="pu">'+B(AR()&&r.why_ar?r.why_ar:r.why)+'</span></div></li>').join("")+'</ol>';
+    if(Array.isArray(sec.items))h+='<ul class="chk">'+sec.items.map(r=>'<li>'+B(AR()&&r.ar?r.ar:r.en)+'</li>').join("")+'</ul>';
+    if(X(sec,"outro"))h+='<p>'+B(X(sec,"outro"))+'</p>';
+    h+='</div>'}
+  return h+'</details>';
+}
+function bcard(i,k){
+  const ds=deps(i),tg=target(i);
+  let h='<article class="card"><div class="top"><div><span class="when">'+esc(i.low?t("lowest"):(AR()?"الخطوة "+k:"Step "+k))+'</span><h3>'+B(F(i,"title"))+'</h3></div>';
+  h+='<div class="big"><b>'+(tg?esc(dshort(tg)):"?")+'</b><span>'+esc(tg?(AR()?"متوقع، "+rel(tg):"expected, "+rel(tg)):t("unknownDate"))+'</span></div></div>';
+  h+='<p class="why">'+B(F(i,"rule"))+'</p><ul class="path">';
+  for(const a of ds){const d=byId(a.id),o=open(d),tk=taken(d);
+    h+='<li class="step'+(o?" now":"")+'"><span class="d">'+esc(o?t("waitingFor"):t("doneC"))+B(F(d,"title"))+'</span>'+(o&&tk!=null?esc(AR()?dn(tk)+" حتى الآن":dn(tk)+" so far"):'')+'</li>'}
+  h+='</ul>';
+  if(!tg)h+='<p class="hint" style="margin-top:14px">'+esc(t("dateAppears"))+'</p>';
+  h+=dvBox(i);
+  if(me())h+='<div class="acts"><button class="btn link" type="button" data-e="'+esc(i.id)+'">'+esc(t("edit"))+'</button></div>';
+  return h+'</article>';
+}
+function why(i){const s=[],r=start(i),wo=F(i,"waitingOn"),ow=F(i,"owner");
+  if(wo&&r)s.push(AR()?"بانتظار "+B(wo)+" منذ "+esc(dn(days(r,T)))+".":"Waiting on "+B(wo)+" for "+esc(dn(days(r,T)))+".");
+  else if(r)s.push(esc(AR()?"مفتوح منذ "+dn(days(r,T))+".":"Open for "+dn(days(r,T))+"."));
+  if(ow)s.push(AR()?B(ow)+" يتابع.":B(ow)+" is following up.");return s.join(" ")}
+function card(i){
+  const n=nx(i),hot=pile(i)===1;
+  const chip=n?(hot?(days(T,n)<0?(AR()?"تابِع الآن، "+rel(n):"Chase now, "+rel(n)):t("chaseToday")):(AR()?"المتابعة "+rel(n):"Check "+rel(n))):t("noCheck");
+  let h='<article class="card'+(hot?" hot":"")+'"><span class="when">'+esc(chip)+'</span><h3>'+B(F(i,"title"))+'</h3><p class="why">'+why(i)+'</p>'+dvLine(i);
+  if(me()){
+    if(asking===i.id)h+='<div class="ask"><p>'+esc(t("askQ"))+'</p><input id="askNote" placeholder="'+esc(t("askPh"))+'"><div class="acts">'+QUICK.map(q=>'<button class="btn pri" type="button" data-q="'+q[0]+'">'+esc(ql(q))+'</button>').join("")+'<button class="btn link" type="button" data-cancel="1">'+esc(t("cancel"))+'</button></div></div>';
+    else h+='<div class="acts"><button class="btn pri" type="button" data-f="'+esc(i.id)+'">'+esc(t("followed"))+'</button><button class="btn" type="button" data-d="'+esc(i.id)+'">'+esc(t("isDone"))+'</button><button class="btn link" type="button" data-e="'+esc(i.id)+'">'+esc(t("edit"))+'</button></div>';
+  }
+  if(F(i,"notes"))h+='<details class="more"><summary>'+esc(t("notes"))+'</summary><p>'+B(F(i,"notes"))+'</p></details>';
+  return h+'</article>';
+}
+
+function chrome(){
+  document.documentElement.lang=lang;document.documentElement.dir=AR()?"rtl":"ltr";
+  for(const el of document.querySelectorAll("[data-t]"))el.textContent=t(el.dataset.t);
+  $("langBtn").textContent=t("lang");$("langBtn").lang=AR()?"en":"ar";
+  $("f-title").placeholder=t("fTitlePh");$("f-waiting").placeholder=t("fWaitPh");$("f-owner").placeholder=t("fOwnerPh");
+  $("todayLine").textContent=t("todayIs")+T.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})+".";
+  if(liveKey)$("live").textContent=t(liveKey);
+}
+function render(){
+  chrome();
+  if(!loaded)return;
+  const opn=items.filter(i=>open(i)&&!blocked(i)).sort((a,b)=>(!!a.low-!!b.low)||((taken(b)||0)-(taken(a)||0)));
+  const done=items.filter(i=>!open(i)),lined=items.filter(i=>open(i)&&blocked(i)).sort((a,b)=>(+a.order||99)-(+b.order||99));
+  const max=Math.max(1,...opn.map(i=>taken(i)||0));
+  $("d1").innerHTML=opn.length?opn.map(i=>expanded===i.id?wide(tcard(i,max)):tile(i,"o")).join(""):'<div class="empty">'+esc(t("emptyOpen"))+'</div>';$("d1n").textContent=opn.length;
+  $("d4").innerHTML=lined.length?lined.map((i,k)=>expanded===i.id?wide(bcard(i,k+1)):tile(i,"l",k+1)).join(""):'<div class="empty">'+esc(t("nothingLined"))+'</div>';$("d4n").textContent=lined.length;
+  $("d2").innerHTML=done.map(i=>expanded===i.id?wide(tcard(i,0)):tile(i,"d")).join("");$("d2s").textContent=t("doneH")+" ("+done.length+")";$("d2s").parentElement.hidden=!done.length;
+  const g={1:[],2:[],3:[],4:[]};for(const i of items){const p=pile(i);if(g[p])g[p].push(i)}
+  for(const k of [1,2,3])g[k].sort((a,b)=>(nx(a)||add(999))-(nx(b)||add(999)));
+  g[4].sort((a,b)=>(+a.order||99)-(+b.order||99));
+  for(const k of [1,2,3]){$("p"+k).innerHTML=g[k].length?g[k].map(card).join(""):'<div class="empty">'+esc(t("e"+k))+'</div>';$("n"+k).textContent=g[k].length}
+  $("p4").innerHTML=g[4].length?g[4].map(i=>{const w=deps(i).filter(a=>open(byId(a.id))).map(a=>F(byId(a.id),"title")).join(AR()?" و":" and ");
+    return '<article class="card"><span class="when">'+esc(i.low?t("lowest"):(AR()?"ينتظر: ":"Waits for: ")+w)+'</span><h3>'+B(F(i,"title"))+'</h3><p class="why">'+B(F(i,"rule"))+'</p></article>'}).join(""):'<div class="empty">'+esc(t("e4"))+'</div>';$("n4").textContent=g[4].length;
+  if(view==="dates"){const L=opn.find(i=>!i.low);$("head").textContent=!L?t("nothingOpen"):F(L,"title")+": "+dn(taken(L)||0)+(AR()?" حتى الآن":" so far")}
+  else{const c=g[1].length;$("head").textContent=AR()?(c===0?"لا شيء للمتابعة اليوم":c===1?"بند واحد للمتابعة اليوم":c===2?"بندان للمتابعة اليوم":c+(c<=10?" بنود":" بندًا")+" للمتابعة اليوم"):(c===0?"Nothing to chase today":c===1?"1 thing to chase today":c+" things to chase today")}
+  $("addBtn").hidden=!me();$("guest").hidden=!loaded||owner;
+  if(asking){const a=$("askNote");if(a)a.focus()}
+}
+function route(){view=location.hash==="#todo"?"todo":"dates";$("vDates").hidden=view!=="dates";$("vTodo").hidden=view!=="todo";
+  $("tDates").setAttribute("aria-current",view==="dates"?"page":"false");$("tTodo").setAttribute("aria-current",view==="todo"?"page":"false");render()}
+addEventListener("hashchange",route);
+$("langBtn").addEventListener("click",()=>{lang=AR()?"en":"ar";try{localStorage.setItem("panier-lang",lang)}catch(_){};render();if(!$("modal").hidden)openM(editing)});
+
+function setLive(k){liveKey=k;$("live").textContent=t(k)}
+async function save(id,obj){
+  if(!db){setLive("noSave");return false}
+  const go=()=>db.collection("items").doc(id).set(obj);
+  try{await go();return true}catch(e){
+    if(e&&e.code==="unavailable"){try{await new Promise(r=>setTimeout(r,900));await go();return true}catch(_){}}
+    if(e&&e.code==="invalid_argument"&&!owner){ro=true;setLive("ro");render()}else setLive("saveErr");return false}
+}
+const clean=i=>{const o={...i};delete o.id;o.log=log(i).map(l=>{const x={d:l.d,t:l.t};if(l.t_ar)x.t_ar=l.t_ar;return x});return o};
+const entry=(enT,arT)=>({d:iso(T),t:enT,t_ar:arT});
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b||b.closest(".modal")||b.id==="langBtn")return;
+  if(b.dataset.dv||b.dataset.dvc){const id=b.dataset.dv||b.dataset.dvc,inp=$("dv-"+id),v=b.dataset.dv?((inp&&inp.value)||""):"";
+    if(b.dataset.dv&&!P(v)){if(inp)inp.focus();return}
+    if(!db){setLive("noSave");return}b.disabled=true;
+    try{await db.collection("delivery").doc(id).set({date:v,updated:new Date().toISOString()});dvMsg={id,k:"deliverySaved"}}
+    catch(err){dvMsg={id,k:err&&err.code==="invalid_argument"?"deliveryRo":"saveErr"}}
+    b.disabled=false;render();return}
+  if(b.dataset.f){asking=b.dataset.f;render();return}
+  if(b.dataset.cancel){asking=null;render();return}
+  if(b.dataset.q&&asking){const i=byId(asking);if(!i)return;const o=clean(i);const note=(($("askNote")||{}).value||"").trim();
+    o.log.push(note?entry(note,note):entry(S.en.followedLog,S.ar.followedLog));o.next=iso(add(+b.dataset.q));o.updated=new Date().toISOString();
+    b.disabled=true;if(await save(i.id,o))asking=null;render();return}
+  if(b.dataset.d){const i=byId(b.dataset.d);if(!i)return;const o=clean(i);o.status="Done";o.log.push(entry(S.en.doneLog,S.ar.doneLog));o.updated=new Date().toISOString();b.disabled=true;await save(i.id,o);return}
+  if(b.dataset.e){openM(byId(b.dataset.e));return}
+  if("x" in b.dataset){expanded=b.dataset.x||null;render();const x=$("xp");if(x)x.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else{const tl=document.querySelector('[data-x="'+CSS.escape(b.dataset.x||lastX)+'"]');if(tl)tl.focus()}lastX=b.dataset.x||lastX;return}
+});
+
+function drawQuick(){$("mQuick").innerHTML=QUICK.map(q=>'<button class="btn" type="button" data-m="'+q[0]+'" aria-pressed="'+(pick===q[0])+'">'+esc(ql(q))+'</button>').join("")}
+function openM(i){
+  const fresh=$("modal").hidden;editing=i||null;if(fresh){delArm=false;pick=i?null:3}
+  $("mTitle").textContent=i?t("mEdit"):t("mAdd");
+  if(fresh){$("f-title").value=i?F(i,"title"):"";$("f-waiting").value=i?F(i,"waitingOn"):"";$("f-owner").value=i?F(i,"owner"):"";$("f-notes").value=i?F(i,"notes"):"";$("f-req").value=i?i.requested||"":iso(T)}
+  $("mDel").hidden=!i;$("mDel").textContent=delArm?t("delAgain"):t("del");$("mSave").textContent=i&&!open(i)?t("saveReopen"):t("save");
+  drawQuick();$("modal").hidden=false;if(fresh)$("f-title").focus();
+}
+const closeM=()=>{$("modal").hidden=true;editing=null};
+$("mQuick").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;pick=+b.dataset.m===pick?null:+b.dataset.m;drawQuick()});
+function setF(o,k,v){if(AR()){o[k+"_ar"]=v;if(!o[k])o[k]=v}else{o[k]=v}}
+$("form").addEventListener("submit",async ev=>{
+  ev.preventDefault();const title=$("f-title").value.trim();if(!title)return;
+  const o=editing?clean(editing):{status:"Waiting on others",log:[],area:""};
+  setF(o,"title",title);setF(o,"waitingOn",$("f-waiting").value.trim());setF(o,"owner",$("f-owner").value.trim());setF(o,"notes",$("f-notes").value.trim());
+  o.requested=$("f-req").value||o.requested||(deps(o).length?"":iso(T));
+  if(!editing)o.log=[{d:o.requested,t:S.en.started,t_ar:S.ar.started}];
+  if(pick)o.next=iso(add(pick));
+  if(editing&&!open(editing)){o.status="Waiting on others";o.log.push(entry(S.en.reopenLog,S.ar.reopenLog))}
+  o.updated=new Date().toISOString();
+  const id=editing?editing.id:"p"+Date.now().toString(36);
+  $("mSave").disabled=true;const ok=await save(id,o);$("mSave").disabled=false;if(ok)closeM();
+});
+$("mDel").addEventListener("click",async()=>{if(!editing)return;if(!delArm){delArm=true;$("mDel").textContent=t("delAgain");return}
+  try{await db.collection("items").doc(editing.id).delete();closeM()}catch(_){setLive("delErr")}});
+$("mClose").addEventListener("click",closeM);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("modal").hidden)closeM();else if(asking){asking=null;render()}}});
+$("addBtn").addEventListener("click",()=>{$("modal").hidden=true;openM(null)});
+
+route();$("head").textContent=t("loading");
+const timer=setTimeout(()=>{if(!loaded)$("head").textContent=t("noReach");setLive("noReachL")},10000);
+(async()=>{
+  try{db=await (window.claude&&window.claude.use?window.claude.use("db"):null)}catch(_){db=null}
+  if(!db){clearTimeout(timer);ro=true;$("head").textContent=t("signIn");$("addBtn").hidden=true;return}
+  try{const u=await window.claude.use("user");owner=!!(u&&await u.isOwner())}catch(_){owner=false}
+  db.collection("delivery").onSnapshot(snap=>{const m={};for(const d of snap.docs)if(d.exists){const v=d.data()||{};if(P(v.date))m[d.id]={date:v.date}}dv=m;render()},()=>{});
+  db.collection("items").onSnapshot(snap=>{
+    items=snap.docs.filter(d=>d.exists).map(d=>{const v=d.data()||{};return{...v,id:d.id,title:String(v.title||"Untitled"),status:String(v.status||"Not started")}});
+    loaded=true;if(!snap.metadata.fromCache){clearTimeout(timer);setLive("live")}
+    render();
+  },()=>{clearTimeout(timer);setLive("stopped")});
+})();
+}
+</script>
+</body>
+</html>
